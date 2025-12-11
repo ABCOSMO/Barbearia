@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financeiro - Barbershop Premium</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-logo">BARBERSHOP</div>
+        <div class="sidebar-subtitle">Admin Panel</div>
+        <div class="sidebar-divider"></div>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html"><i class="fas fa-chart-line"></i><span>Dashboard</span></a></li>
+            <li><a href="agendamentos.html"><i class="fas fa-calendar-alt"></i><span>Agendamentos</span></a></li>
+            <li><a href="clientes.html"><i class="fas fa-users"></i><span>Clientes</span></a></li>
+            <li><a href="servicos.html"><i class="fas fa-cut"></i><span>Serviços</span></a></li>
+            <li><a href="financeiro.html" class="active"><i class="fas fa-dollar-sign"></i><span>Financeiro</span></a></li>
+            <li><a href="relatorios.html"><i class="fas fa-file-alt"></i><span>Relatórios</span></a></li>
+        </ul>
+
+        <div class="sidebar-divider"></div>
+        <ul class="sidebar-menu">
+            <li><a href="configuracoes.html"><i class="fas fa-cog"></i><span>Configurações</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <div class="user-name">Admin</div>
+                    <div class="user-role">Administrador</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <div>
+                <h1 class="page-title">Financeiro</h1>
+                <p class="text-muted mb-0">Gestão financeira e análise de receita</p>
+            </div>
+            <div class="top-bar-actions">
+                <select class="form-select bg-dark text-white border-secondary" id="yearSelect" onchange="changeYear()" style="width: 150px;">
+                    <option value="2024">2024</option>
+                    <option value="2023">2023</option>
+                    <option value="2022">2022</option>
+                </select>
+                <button class="btn btn-warning" onclick="exportFinancial()">
+                    <i class="fas fa-download"></i> Exportar
+                </button>
+                <button class="btn btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+
+        <!-- Period Selector -->
+        <div class="panel mb-4">
+            <div class="panel-body">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <label class="form-label text-white mb-2">Período de Visualização</label>
+                        <div class="btn-group w-100">
+                            <button class="btn btn-filter" onclick="changePeriod('day')">Hoje</button>
+                            <button class="btn btn-filter" onclick="changePeriod('week')">Semana</button>
+                            <button class="btn btn-filter active" onclick="changePeriod('month')">Mês</button>
+                            <button class="btn btn-filter" onclick="changePeriod('year')">Ano</button>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mt-3 mt-md-0">
+                        <label class="form-label text-white mb-2">Mês de Referência</label>
+                        <select class="form-select bg-dark text-white border-secondary" id="monthSelect" onchange="changeMonth()">
+                            <option value="0">Janeiro</option>
+                            <option value="1">Fevereiro</option>
+                            <option value="2">Março</option>
+                            <option value="3">Abril</option>
+                            <option value="4">Maio</option>
+                            <option value="5">Junho</option>
+                            <option value="6">Julho</option>
+                            <option value="7">Agosto</option>
+                            <option value="8">Setembro</option>
+                            <option value="9">Outubro</option>
+                            <option value="10">Novembro</option>
+                            <option value="11" selected>Dezembro</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row mb-4">
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="stat-card">
+                    <div class="stat-icon gold">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="stat-label">Receita do Mês</div>
+                    <div class="stat-value" id="monthlyRevenue">R$ 0,00</div>
+                    <div class="stat-change" id="monthlyChange">
+                        <i class="fas fa-arrow-up"></i> vs mês anterior
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-label">Receita Anual</div>
+                    <div class="stat-value" id="yearlyRevenue">R$ 0,00</div>
+                    <div class="stat-change positive">
+                        <i class="fas fa-arrow-up"></i> Meta: R$ 200.000
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <div class="stat-label">Ticket Médio</div>
+                    <div class="stat-value" id="averageTicket">R$ 0,00</div>
+                    <div class="stat-change">
+                        Por atendimento
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-label">Atendimentos</div>
+                    <div class="stat-value" id="totalServices">0</div>
+                    <div class="stat-change" id="servicesChange">
+                        Este mês
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row mb-4">
+            <!-- Monthly Revenue Chart -->
+            <div class="col-lg-8 mb-4">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Receita Mensal</h2>
+                            <p class="panel-subtitle">Faturamento dia a dia do mês atual</p>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-sm btn-outline-warning" onclick="toggleChartType('monthly')">
+                                <i class="fas fa-chart-line"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="monthlyChart" height="80"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Top Services -->
+            <div class="col-lg-4 mb-4">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Top Serviços</h2>
+                            <p class="panel-subtitle">Mais vendidos do mês</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="servicesChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Yearly Revenue Chart -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Receita Anual 2024</h2>
+                            <p class="panel-subtitle">Comparativo mensal do ano</p>
+                        </div>
+                        <div class="d-flex align-items-center gap-3">
+                            <div class="text-muted small">
+                                <span class="badge bg-success">Meta: R$ 200.000</span>
+                                <span class="badge bg-info ms-2">Realizado: <span id="yearlyRealized">R$ 0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="yearlyChart" height="60"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Financial Summary Tables -->
+        <div class="row">
+            <!-- Revenue by Category -->
+            <div class="col-lg-6 mb-4">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Receita por Categoria</h2>
+                            <p class="panel-subtitle">Distribuição por tipo de serviço</p>
+                        </div>
+                    </div>
+                    <div class="panel-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-custom mb-0">
+                                <thead>
+                                    <tr>
+                                        <th>Categoria</th>
+                                        <th>Qtd</th>
+                                        <th>Total</th>
+                                        <th>%</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="categoryRevenueTable">
+                                    <!-- Será preenchido via JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payment Methods -->
+            <div class="col-lg-6 mb-4">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">Formas de Pagamento</h2>
+                            <p class="panel-subtitle">Distribuição dos pagamentos</p>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <canvas id="paymentChart"></canvas>
+                        <div class="payment-summary mt-4">
+                            <div class="row text-center" id="paymentSummary">
+                                <!-- Será preenchido via JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Revenue Detail -->
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Detalhamento Diário</h2>
+                    <p class="panel-subtitle">Receita detalhada por dia do mês</p>
+                </div>
+                <div>
+                    <button class="btn btn-sm btn-outline-warning" onclick="exportDaily()">
+                        <i class="fas fa-file-excel"></i> Exportar Excel
+                    </button>
+                </div>
+            </div>
+            <div class="panel-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-custom mb-0">
+                        <thead>
+                            <tr>
+                                <th>Dia</th>
+                                <th>Atendimentos</th>
+                                <th>Receita</th>
+                                <th>Ticket Médio</th>
+                                <th>Crescimento</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dailyRevenueTable">
+                            <!-- Será preenchido via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Check Auth
+        if (!sessionStorage.getItem('barbershop_user') && !localStorage.getItem('barbershop_user')) {
+            window.location.href = 'login.html';
+        }
+
+        // Mock Financial Data
+        const monthlyData = {
+            days: Array.from({length: 31}, (_, i) => i + 1),
+            revenues: [
+                450, 520, 380, 0, 0, 610, 580, // Week 1
+                490, 550, 620, 470, 0, 0, 590, // Week 2
+                510, 480, 630, 540, 0, 0, 600, // Week 3
+                520, 560, 590, 470, 0, 0, 580, // Week 4
+                490, 610, 550, 520           // Week 5
+            ],
+            services: [8, 10, 7, 0, 0, 12, 11, 9, 11, 13, 9, 0, 0, 12, 10, 9, 13, 11, 0, 0, 12, 10, 11, 12, 9, 0, 0, 11, 12, 11, 10]
+        };
+
+        const yearlyData = {
+            months: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+            revenues: [12450, 13200, 14100, 13800, 15200, 14900, 16100, 15800, 16500, 17200, 16800, 14025],
+            services: [210, 220, 235, 230, 253, 248, 268, 263, 275, 287, 280, 187]
+        };
+
+        const categoryRevenue = [
+            { category: 'Cortes', quantity: 95, total: 4750, icon: 'fa-cut' },
+            { category: 'Barba', quantity: 68, total: 2720, icon: 'fa-scissors' },
+            { category: 'Especiais', quantity: 12, total: 1440, icon: 'fa-user-tie' },
+            { category: 'Tratamentos', quantity: 22, total: 1760, icon: 'fa-spa' },
+            { category: 'Coloração', quantity: 15, total: 1350, icon: 'fa-palette' }
+        ];
+
+        const paymentMethods = [
+            { method: 'Dinheiro', amount: 5020, percentage: 35.8, icon: 'fa-money-bill' },
+            { method: 'Cartão Débito', amount: 4206, percentage: 30.0, icon: 'fa-credit-card' },
+            { method: 'Cartão Crédito', amount: 3506, percentage: 25.0, icon: 'fa-credit-card' },
+            { method: 'PIX', amount: 1293, percentage: 9.2, icon: 'fa-mobile-alt' }
+        ];
+
+        let currentPeriod = 'month';
+        let currentMonth = 11; // December
+        let currentYear = 2024;
+
+        let monthlyChart, yearlyChart, servicesChart, paymentChart;
+
+        // Initialize
+        window.addEventListener('load', function() {
+            updateStats();
+            initCharts();
+            renderTables();
+        });
+
+        // Update Statistics
+        function updateStats() {
+            // Monthly Revenue
+            const monthRevenue = monthlyData.revenues.reduce((sum, val) => sum + val, 0);
+            document.getElementById('monthlyRevenue').textContent = formatCurrency(monthRevenue);
+            
+            const prevMonthRevenue = yearlyData.revenues[currentMonth - 1] || yearlyData.revenues[10];
+            const monthChange = ((monthRevenue - prevMonthRevenue) / prevMonthRevenue * 100).toFixed(1);
+            document.getElementById('monthlyChange').innerHTML = `
+                <i class="fas fa-arrow-${monthChange >= 0 ? 'up' : 'down'}"></i> 
+                ${Math.abs(monthChange)}% vs mês anterior
+            `;
+            document.getElementById('monthlyChange').className = `stat-change ${monthChange >= 0 ? 'positive' : 'negative'}`;
+
+            // Yearly Revenue
+            const yearRevenue = yearlyData.revenues.reduce((sum, val) => sum + val, 0);
+            document.getElementById('yearlyRevenue').textContent = formatCurrency(yearRevenue);
+            document.getElementById('yearlyRealized').textContent = formatCurrency(yearRevenue);
+
+            // Average Ticket
+            const totalServices = monthlyData.services.reduce((sum, val) => sum + val, 0);
+            const avgTicket = monthRevenue / totalServices;
+            document.getElementById('averageTicket').textContent = formatCurrency(avgTicket);
+
+            // Total Services
+            document.getElementById('totalServices').textContent = totalServices;
+            document.getElementById('servicesChange').textContent = `${totalServices} atendimentos`;
+        }
+
+        // Initialize Charts
+        function initCharts() {
+            // Monthly Revenue Chart
+            const ctxMonthly = document.getElementById('monthlyChart').getContext('2d');
+            monthlyChart = new Chart(ctxMonthly, {
+                type: 'line',
+                data: {
+                    labels: monthlyData.days,
+                    datasets: [{
+                        label: 'Receita Diária',
+                        data: monthlyData.revenues,
+                        borderColor: '#d4af37',
+                        backgroundColor: 'rgba(212, 175, 55, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        pointBackgroundColor: '#d4af37',
+                        pointBorderColor: '#0a0a0a',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1a1a1a',
+                            titleColor: '#fff',
+                            bodyColor: '#b0b0b0',
+                            borderColor: '#d4af37',
+                            borderWidth: 1,
+                            padding: 12,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return 'R$ ' + context.parsed.y.toFixed(2);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: '#2a2a2a', drawBorder: false },
+                            ticks: { color: '#b0b0b0' }
+                        },
+                        y: {
+                            grid: { color: '#2a2a2a', drawBorder: false },
+                            ticks: {
+                                color: '#b0b0b0',
+                                callback: function(value) {
+                                    return 'R$ ' + value;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Yearly Revenue Chart
+            const ctxYearly = document.getElementById('yearlyChart').getContext('2d');
+            yearlyChart = new Chart(ctxYearly, {
+                type: 'bar',
+                data: {
+                    labels: yearlyData.months,
+                    datasets: [{
+                        label: 'Receita Mensal',
+                        data: yearlyData.revenues,
+                        backgroundColor: '#d4af37',
+                        borderColor: '#b8941f',
+                        borderWidth: 1,
+                        borderRadius: 4
+                    }, {
+                        label: 'Meta',
+                        data: Array(12).fill(16667), // R$ 200.000 / 12
+                        type: 'line',
+                        borderColor: '#28a745',
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        fill: false,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#b0b0b0' }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1a1a1a',
+                            titleColor: '#fff',
+                            bodyColor: '#b0b0b0',
+                            borderColor: '#d4af37',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.dataset.label + ': R$ ' + context.parsed.y.toFixed(2);
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: { color: '#2a2a2a', drawBorder: false },
+                            ticks: { color: '#b0b0b0' }
+                        },
+                        y: {
+                            grid: { color: '#2a2a2a', drawBorder: false },
+                            ticks: {
+                                color: '#b0b0b0',
+                                callback: function(value) {
+                                    return 'R$ ' + (value / 1000) + 'k';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Services Pie Chart
+            const ctxServices = document.getElementById('servicesChart').getContext('2d');
+            servicesChart = new Chart(ctxServices, {
+                type: 'doughnut',
+                data: {
+                    labels: categoryRevenue.map(c => c.category),
+                    datasets: [{
+                        data: categoryRevenue.map(c => c.total),
+                        backgroundColor: ['#d4af37', '#b8941f', '#28a745', '#007bff', '#dc3545'],
+                        borderColor: '#0a0a0a',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#b0b0b0', padding: 15 }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1a1a1a',
+                            titleColor: '#fff',
+                            bodyColor: '#b0b0b0',
+                            borderColor: '#d4af37',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    return context.label + ': R$ ' + context.parsed.toFixed(2);
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Payment Methods Chart
+            const ctxPayment = document.getElementById('paymentChart').getContext('2d');
+            paymentChart = new Chart(ctxPayment, {
+                type: 'doughnut',
+                data: {
+                    labels: paymentMethods.map(p => p.method),
+                    datasets: [{
+                        data: paymentMethods.map(p => p.amount),
+                        backgroundColor: ['#28a745', '#007bff', '#ffc107', '#d4af37'],
+                        borderColor: '#0a0a0a',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: { color: '#b0b0b0', padding: 15 }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1a1a1a',
+                            titleColor: '#fff',
+                            bodyColor: '#b0b0b0',
+                            borderColor: '#d4af37',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    const percentage = paymentMethods[context.dataIndex].percentage;
+                                    return context.label + ': R$ ' + context.parsed.toFixed(2) + ' (' + percentage + '%)';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // Render Tables
+        function renderTables() {
+            // Category Revenue Table
+            const total = categoryRevenue.reduce((sum, c) => sum + c.total, 0);
+            const tbody = document.getElementById('categoryRevenueTable');
+            tbody.innerHTML = categoryRevenue.map(cat => {
+                const percentage = (cat.total / total * 100).toFixed(1);
+                return `
+                    <tr>
+                        <td>
+                            <i class="fas ${cat.icon} text-warning me-2"></i>
+                            ${cat.category}
+                        </td>
+                        <td>${cat.quantity}</td>
+                        <td><strong class="text-warning">${formatCurrency(cat.total)}</strong></td>
+                        <td>
+                            <div class="progress" style="height: 20px;">
+                                <div class="progress-bar bg-warning" style="width: ${percentage}%">
+                                    ${percentage}%
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Payment Summary
+            const paymentSummaryDiv = document.getElementById('paymentSummary');
+            paymentSummaryDiv.innerHTML = paymentMethods.map(payment => `
+                <div class="col-6 mb-3">
+                    <div class="payment-card">
+                        <i class="fas ${payment.icon} text-warning fa-2x mb-2"></i>
+                        <div class="payment-method">${payment.method}</div>
+                        <div class="payment-amount">${formatCurrency(payment.amount)}</div>
+                        <div class="payment-percent">${payment.percentage}%</div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Daily Revenue Table
+            renderDailyTable();
+        }
+
+        // Render Daily Revenue Table
+        function renderDailyTable() {
+            const tbody = document.getElementById('dailyRevenueTable');
+            const weekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+            
+            tbody.innerHTML = monthlyData.days.map((day, index) => {
+                const revenue = monthlyData.revenues[index];
+                const services = monthlyData.services[index];
+                const avgTicket = services > 0 ? revenue / services : 0;
+                
+                const date = new Date(2024, 11, day);
+                const weekday = weekdays[date.getDay()];
+                
+                const prevRevenue = index > 0 ? monthlyData.revenues[index - 1] : revenue;
+                const growth = prevRevenue > 0 ? ((revenue - prevRevenue) / prevRevenue * 100).toFixed(1) : 0;
+                
+                const isWeekend = date.getDay() === 0 || date.getDay() === 6;
+                
+                return `
+                    <tr class="${isWeekend ? 'table-secondary' : ''}">
+                        <td>
+                            <strong>${day}</strong>
+                            <small class="text-muted ms-2">${weekday}</small>
+                        </td>
+                        <td>${services}</td>
+                        <td><strong class="text-warning">${formatCurrency(revenue)}</strong></td>
+                        <td>${formatCurrency(avgTicket)}</td>
+                        <td>
+                            <span class="badge ${growth >= 0 ? 'bg-success' : 'bg-danger'}">
+                                <i class="fas fa-arrow-${growth >= 0 ? 'up' : 'down'}"></i>
+                                ${Math.abs(growth)}%
+                            </span>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Change Period
+        function changePeriod(period) {
+            currentPeriod = period;
+            document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update charts based on period
+            alert(`Período alterado para: ${period}\n\nFuncionalidade será integrada com backend.`);
+        }
+
+        // Change Month
+        function changeMonth() {
+            currentMonth = parseInt(document.getElementById('monthSelect').value);
+            alert(`Mês alterado para: ${currentMonth + 1}\n\nDados serão carregados do backend.`);
+        }
+
+        // Change Year
+        function changeYear() {
+            currentYear = parseInt(document.getElementById('yearSelect').value);
+            alert(`Ano alterado para: ${currentYear}\n\nDados serão carregados do backend.`);
+        }
+
+        // Export Functions
+        function exportFinancial() {
+            alert('Exportar relatório financeiro completo\n\nFormato: PDF/Excel\nFuncionalidade será integrada com backend.');
+        }
+
+        function exportDaily() {
+            alert('Exportar detalhamento diário\n\nFormato: Excel\nFuncionalidade será integrada com backend.');
+        }
+
+        // Helper Functions
+        function formatCurrency(value) {
+            return value.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            });
+        }
+
+        function logout() {
+            if (confirm('Deseja realmente sair?')) {
+                sessionStorage.removeItem('barbershop_user');
+                localStorage.removeItem('barbershop_user');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+
+    <style>
+        .payment-card {
+            background: var(--black-lighter);
+            border: 1px solid var(--border-gray);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .payment-card:hover {
+            border-color: var(--accent-gold);
+        }
+
+        .payment-method {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+
+        .payment-amount {
+            color: white;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .payment-percent {
+            color: var(--accent-gold);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .table-secondary {
+            background-color: rgba(108, 117, 125, 0.1);
+        }
+
+        .progress {
+            background-color: var(--black-lighter);
+        }
+    </style>
+</body>
+</html>

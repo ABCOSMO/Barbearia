@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendamentos - Barbershop Premium</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-logo">BARBERSHOP</div>
+        <div class="sidebar-subtitle">Admin Panel</div>
+        <div class="sidebar-divider"></div>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html"><i class="fas fa-chart-line"></i><span>Dashboard</span></a></li>
+            <li><a href="agendamentos.html" class="active"><i class="fas fa-calendar-alt"></i><span>Agendamentos</span></a></li>
+            <li><a href="clientes.html"><i class="fas fa-users"></i><span>Clientes</span></a></li>
+            <li><a href="servicos.html"><i class="fas fa-cut"></i><span>Serviços</span></a></li>
+            <li><a href="financeiro.html"><i class="fas fa-dollar-sign"></i><span>Financeiro</span></a></li>
+            <li><a href="relatorios.html"><i class="fas fa-file-alt"></i><span>Relatórios</span></a></li>
+        </ul>
+
+        <div class="sidebar-divider"></div>
+
+        <ul class="sidebar-menu">
+            <li><a href="configuracoes.html"><i class="fas fa-cog"></i><span>Configurações</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <div class="user-name">Admin</div>
+                    <div class="user-role">Administrador</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div>
+                <h1 class="page-title">Painel de Agendamentos</h1>
+                <p class="text-muted mb-0">Visualização em tempo real dos próximos atendimentos</p>
+            </div>
+            <div class="top-bar-actions">
+                <div class="current-time me-3">
+                    <i class="fas fa-clock"></i>
+                    <span id="currentTime">--:--</span>
+                </div>
+                <button class="btn btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+
+        <!-- Alert for Overdue -->
+        <div class="alert alert-warning alert-dismissible fade show d-none" id="overdueAlert">
+            <i class="fas fa-exclamation-triangle"></i>
+            <strong>Atenção!</strong> <span id="overdueCount">0</span> cliente(s) passou(aram) do horário de tolerância.
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-label">Próximo Atendimento</div>
+                    <div class="stat-value" id="nextTime">--:--</div>
+                    <div class="stat-change" id="nextClient">Aguardando...</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-label">Na Fila</div>
+                    <div class="stat-value" id="inQueueCount">0</div>
+                    <div class="stat-change">Clientes aguardando</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon gold">
+                        <i class="fas fa-user-clock"></i>
+                    </div>
+                    <div class="stat-label">Horários Vagos</div>
+                    <div class="stat-value" id="emptySlots">0</div>
+                    <div class="stat-change">Disponíveis hoje</div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="stat-card">
+                    <div class="stat-icon red">
+                        <i class="fas fa-exclamation-circle"></i>
+                    </div>
+                    <div class="stat-label">Atrasados</div>
+                    <div class="stat-value" id="lateCount">0</div>
+                    <div class="stat-change">Mais de 15min</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Próximos Atendimentos -->
+        <div class="panel mb-4">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Próximos 10 Atendimentos</h2>
+                    <p class="panel-subtitle">Atualização automática a cada 30 segundos</p>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <div class="badge bg-success">
+                        <i class="fas fa-sync-alt fa-spin" id="refreshIcon"></i>
+                        Sincronizado
+                    </div>
+                    <span class="text-muted small">Última atualização: <span id="lastUpdate">--:--</span></span>
+                </div>
+            </div>
+            <div class="panel-body p-0">
+                <div id="appointmentsQueue">
+                    <!-- Será preenchido via JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Horários Vagos -->
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Horários Disponíveis Hoje</h2>
+                    <p class="panel-subtitle">Horários sem agendamento confirmado</p>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="row" id="emptySlotsContainer">
+                    <!-- Será preenchido via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal - Detalhes do Agendamento -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content bg-dark border-secondary">
+                <div class="modal-header border-secondary">
+                    <h5 class="modal-title text-warning">
+                        <i class="fas fa-info-circle"></i> Detalhes do Agendamento
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="appointmentDetails">
+                        <!-- Será preenchido via JavaScript -->
+                    </div>
+                </div>
+                <div class="modal-footer border-secondary">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+                    <button type="button" class="btn btn-success" onclick="completeAppointment()">
+                        <i class="fas fa-check"></i> Concluir Atendimento
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check Authentication
+        if (!sessionStorage.getItem('barbershop_user') && !localStorage.getItem('barbershop_user')) {
+            window.location.href = 'login.html';
+        }
+
+        // Mock Data - Agendamentos do dia
+        let appointments = [
+            { id: 1, time: '09:00', client: 'Carlos Silva', service: 'Corte Clássico', barber: 'Roberto', phone: '(11) 98765-4321', value: 50 },
+            { id: 2, time: '09:30', client: 'João Pedro', service: 'Barba & Bigode', barber: 'Fernando', phone: '(11) 98765-4322', value: 40 },
+            { id: 3, time: '10:00', client: 'Lucas Martins', service: 'Estilo Executivo', barber: 'Carlos', phone: '(11) 98765-4323', value: 120 },
+            { id: 4, time: '10:30', client: 'Rafael Souza', service: 'Corte Clássico', barber: 'Roberto', phone: '(11) 98765-4324', value: 50 },
+            { id: 5, time: '11:00', client: 'André Lima', service: 'Tratamentos', barber: 'Pedro', phone: '(11) 98765-4325', value: 80 },
+            { id: 6, time: '11:30', client: 'Bruno Costa', service: 'Coloração', barber: 'Marcos', phone: '(11) 98765-4326', value: 90 },
+            { id: 7, time: '14:00', client: 'Felipe Santos', service: 'Corte Clássico', barber: 'Fernando', phone: '(11) 98765-4327', value: 50 },
+            { id: 8, time: '14:30', client: 'Gustavo Alves', service: 'Barba & Bigode', barber: 'Roberto', phone: '(11) 98765-4328', value: 40 },
+            { id: 9, time: '15:00', client: 'Henrique Dias', service: 'Estilo Executivo', barber: 'Carlos', phone: '(11) 98765-4329', value: 120 },
+            { id: 10, time: '15:30', client: 'Igor Ferreira', service: 'Corte Infantil', barber: 'Pedro', phone: '(11) 98765-4330', value: 40 },
+            { id: 11, time: '16:00', client: 'Juliano Rocha', service: 'Tratamentos', barber: 'Marcos', phone: '(11) 98765-4331', value: 80 },
+            { id: 12, time: '16:30', client: 'Leonardo Pinto', service: 'Corte Clássico', barber: 'Fernando', phone: '(11) 98765-4332', value: 50 }
+        ];
+
+        // Todos os horários do dia
+        const allTimeSlots = [
+            '09:00', '09:30', '10:00', '10:30', '11:00', '11:30',
+            '14:00', '14:30', '15:00', '15:30', '16:00', '16:30', '17:00', '17:30', '18:00', '18:30', '19:00'
+        ];
+
+        let currentAppointmentId = null;
+
+        // Update Current Time
+        function updateCurrentTime() {
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            document.getElementById('currentTime').textContent = timeStr;
+            document.getElementById('lastUpdate').textContent = timeStr;
+        }
+
+        // Get Time Difference in Minutes
+        function getTimeDifference(appointmentTime) {
+            const now = new Date();
+            const [hours, minutes] = appointmentTime.split(':');
+            const appointmentDate = new Date();
+            appointmentDate.setHours(parseInt(hours), parseInt(minutes), 0);
+            
+            return Math.floor((appointmentDate - now) / (1000 * 60));
+        }
+
+        // Check if appointment is overdue (more than 15 minutes late)
+        function isOverdue(appointmentTime) {
+            return getTimeDifference(appointmentTime) < -15;
+        }
+
+        // Filter and sort appointments
+        function getNextAppointments() {
+            const now = new Date();
+            
+            return appointments
+                .filter(apt => !isOverdue(apt.time))
+                .sort((a, b) => {
+                    const timeA = a.time.split(':').map(Number);
+                    const timeB = b.time.split(':').map(Number);
+                    return (timeA[0] * 60 + timeA[1]) - (timeB[0] * 60 + timeB[1]);
+                })
+                .slice(0, 10);
+        }
+
+        // Render Appointments Queue
+        function renderAppointments() {
+            const container = document.getElementById('appointmentsQueue');
+            const nextAppointments = getNextAppointments();
+            
+            if (nextAppointments.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state py-5">
+                        <i class="fas fa-calendar-check"></i>
+                        <p class="mt-3">Nenhum agendamento pendente</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = nextAppointments.map((apt, index) => {
+                const timeDiff = getTimeDifference(apt.time);
+                let statusClass = 'status-future';
+                let statusText = 'Aguardando';
+                let statusIcon = 'fa-clock';
+
+                if (timeDiff <= 0 && timeDiff > -15) {
+                    statusClass = 'status-now';
+                    statusText = 'Atendendo Agora';
+                    statusIcon = 'fa-user-check';
+                } else if (timeDiff <= 15 && timeDiff > 0) {
+                    statusClass = 'status-soon';
+                    statusText = `Em ${timeDiff} min`;
+                    statusIcon = 'fa-hourglass-half';
+                }
+
+                const isFirst = index === 0;
+
+                return `
+                    <div class="appointment-card ${isFirst ? 'appointment-next' : ''}" onclick="showAppointmentDetails(${apt.id})">
+                        <div class="appointment-number">${index + 1}</div>
+                        <div class="appointment-time">
+                            <div class="time-display">${apt.time}</div>
+                            <div class="time-status ${statusClass}">
+                                <i class="fas ${statusIcon}"></i>
+                                ${statusText}
+                            </div>
+                        </div>
+                        <div class="appointment-info">
+                            <div class="client-name">
+                                <i class="fas fa-user"></i>
+                                ${apt.client}
+                            </div>
+                            <div class="service-name">
+                                <i class="fas fa-cut"></i>
+                                ${apt.service}
+                            </div>
+                            <div class="barber-name">
+                                <i class="fas fa-user-tie"></i>
+                                ${apt.barber}
+                            </div>
+                        </div>
+                        <div class="appointment-value">
+                            R$ ${apt.value.toFixed(2)}
+                        </div>
+                        ${isFirst ? '<div class="next-badge"><i class="fas fa-star"></i> PRÓXIMO</div>' : ''}
+                    </div>
+                `;
+            }).join('');
+
+            // Update stats
+            updateStats(nextAppointments);
+        }
+
+        // Update Statistics
+        function updateStats(nextAppointments) {
+            // Next appointment
+            if (nextAppointments.length > 0) {
+                document.getElementById('nextTime').textContent = nextAppointments[0].time;
+                document.getElementById('nextClient').textContent = nextAppointments[0].client;
+            } else {
+                document.getElementById('nextTime').textContent = '--:--';
+                document.getElementById('nextClient').textContent = 'Nenhum agendamento';
+            }
+
+            // In queue
+            document.getElementById('inQueueCount').textContent = nextAppointments.length;
+
+            // Late appointments
+            const lateCount = appointments.filter(apt => isOverdue(apt.time)).length;
+            document.getElementById('lateCount').textContent = lateCount;
+
+            // Show alert if there are late appointments
+            if (lateCount > 0) {
+                document.getElementById('overdueCount').textContent = lateCount;
+                document.getElementById('overdueAlert').classList.remove('d-none');
+            } else {
+                document.getElementById('overdueAlert').classList.add('d-none');
+            }
+
+            // Empty slots
+            renderEmptySlots();
+        }
+
+        // Render Empty Slots
+        function renderEmptySlots() {
+            const container = document.getElementById('emptySlotsContainer');
+            const bookedTimes = appointments.map(apt => apt.time);
+            const emptySlots = allTimeSlots.filter(time => !bookedTimes.includes(time));
+
+            document.getElementById('emptySlots').textContent = emptySlots.length;
+
+            if (emptySlots.length === 0) {
+                container.innerHTML = `
+                    <div class="col-12">
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle"></i>
+                            Todos os horários do dia estão ocupados!
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = emptySlots.map(time => `
+                <div class="col-md-2 col-sm-4 col-6 mb-3">
+                    <div class="empty-slot-card">
+                        <i class="fas fa-calendar-plus"></i>
+                        <div class="empty-slot-time">${time}</div>
+                        <button class="btn btn-sm btn-outline-warning mt-2" onclick="newAppointment('${time}')">
+                            <i class="fas fa-plus"></i> Agendar
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Show Appointment Details
+        function showAppointmentDetails(id) {
+            const apt = appointments.find(a => a.id === id);
+            if (!apt) return;
+
+            currentAppointmentId = id;
+            
+            const timeDiff = getTimeDifference(apt.time);
+            let statusBadge = '<span class="badge bg-secondary">Aguardando</span>';
+            
+            if (timeDiff <= 0 && timeDiff > -15) {
+                statusBadge = '<span class="badge bg-success">Atendendo Agora</span>';
+            } else if (timeDiff < -15) {
+                statusBadge = '<span class="badge bg-danger">Atrasado</span>';
+            } else if (timeDiff <= 15) {
+                statusBadge = '<span class="badge bg-warning text-dark">Próximo</span>';
+            }
+
+            document.getElementById('appointmentDetails').innerHTML = `
+                <div class="appointment-detail-grid">
+                    <div class="detail-item">
+                        <strong><i class="fas fa-clock text-warning"></i> Horário:</strong>
+                        <span class="fs-4">${apt.time}</span>
+                        ${statusBadge}
+                    </div>
+                    <div class="detail-item">
+                        <strong><i class="fas fa-user text-warning"></i> Cliente:</strong>
+                        <span>${apt.client}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong><i class="fas fa-phone text-warning"></i> Telefone:</strong>
+                        <span>${apt.phone}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong><i class="fas fa-cut text-warning"></i> Serviço:</strong>
+                        <span>${apt.service}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong><i class="fas fa-user-tie text-warning"></i> Barbeiro:</strong>
+                        <span>${apt.barber}</span>
+                    </div>
+                    <div class="detail-item">
+                        <strong><i class="fas fa-dollar-sign text-warning"></i> Valor:</strong>
+                        <span class="fs-4 text-warning">R$ ${apt.value.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+
+            const modal = new bootstrap.Modal(document.getElementById('appointmentModal'));
+            modal.show();
+        }
+
+        // Complete Appointment
+        function completeAppointment() {
+            if (!currentAppointmentId) return;
+
+            if (confirm('Confirmar conclusão do atendimento?')) {
+                appointments = appointments.filter(apt => apt.id !== currentAppointmentId);
+                renderAppointments();
+                bootstrap.Modal.getInstance(document.getElementById('appointmentModal')).hide();
+                
+                // Show success message
+                alert('Atendimento concluído com sucesso!');
+            }
+        }
+
+        // New Appointment
+        function newAppointment(time) {
+            alert(`Agendar novo cliente para ${time}\n\nEsta funcionalidade será integrada com o formulário de agendamento.`);
+        }
+
+        // Logout
+        function logout() {
+            if (confirm('Deseja realmente sair?')) {
+                sessionStorage.removeItem('barbershop_user');
+                localStorage.removeItem('barbershop_user');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Initialize
+        updateCurrentTime();
+        renderAppointments();
+
+        // Auto refresh every 30 seconds
+        setInterval(() => {
+            updateCurrentTime();
+            renderAppointments();
+        }, 30000);
+
+        // Update time every second
+        setInterval(updateCurrentTime, 1000);
+    </script>
+
+    <style>
+        .appointment-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            background: var(--black-lighter);
+            border: 1px solid var(--border-gray);
+            border-left: 4px solid transparent;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .appointment-card:hover {
+            background: var(--primary-black);
+            border-left-color: var(--accent-gold);
+            transform: translateX(5px);
+        }
+
+        .appointment-next {
+            border-left-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .appointment-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--border-gray);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .appointment-next .appointment-number {
+            background: var(--accent-gold);
+            color: var(--primary-black);
+        }
+
+        .appointment-time {
+            min-width: 100px;
+        }
+
+        .time-display {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            line-height: 1;
+        }
+
+        .time-status {
+            font-size: 0.75rem;
+            margin-top: 5px;
+        }
+
+        .status-future { color: var(--text-gray); }
+        .status-soon { color: #ffc107; }
+        .status-now { color: var(--success-green); }
+
+        .appointment-info {
+            flex: 1;
+        }
+
+        .client-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .service-name, .barber-name {
+            font-size: 0.9rem;
+            color: var(--text-gray);
+            margin-bottom: 3px;
+        }
+
+        .appointment-info i {
+            width: 20px;
+            color: var(--accent-gold);
+        }
+
+        .appointment-value {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .next-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-gold);
+            color: var(--primary-black);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+        }
+
+        .empty-slot-card {
+            background: var(--black-lighter);
+            border: 2px dashed var(--border-gray);
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .empty-slot-card:hover {
+            border-color: var(--accent-gold);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .empty-slot-card i {
+            font-size: 2rem;
+            color: var(--text-gray);
+            margin-bottom: 10px;
+        }
+
+        .empty-slot-time {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .current-time {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--accent-gold);
+            font-weight: 700;
+        }
+
+        .appointment-detail-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .detail-item {
+            padding: 15px;
+            background: var(--black-lighter);
+            border: 1px solid var(--border-gray);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .detail-item strong {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .detail-item span {
+            color: white;
+            font-size: 1.1rem;
+        }
+    </style>
+</body>
+</html>

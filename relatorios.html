@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatórios - Barbershop Premium</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-logo">BARBERSHOP</div>
+        <div class="sidebar-subtitle">Admin Panel</div>
+        <div class="sidebar-divider"></div>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html"><i class="fas fa-chart-line"></i><span>Dashboard</span></a></li>
+            <li><a href="agendamentos.html"><i class="fas fa-calendar-alt"></i><span>Agendamentos</span></a></li>
+            <li><a href="clientes.html"><i class="fas fa-users"></i><span>Clientes</span></a></li>
+            <li><a href="servicos.html"><i class="fas fa-cut"></i><span>Serviços</span></a></li>
+            <li><a href="financeiro.html"><i class="fas fa-dollar-sign"></i><span>Financeiro</span></a></li>
+            <li><a href="relatorios.html" class="active"><i class="fas fa-file-alt"></i><span>Relatórios</span></a></li>
+        </ul>
+
+        <div class="sidebar-divider"></div>
+        <ul class="sidebar-menu">
+            <li><a href="configuracoes.html"><i class="fas fa-cog"></i><span>Configurações</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <div class="user-name">Admin</div>
+                    <div class="user-role">Administrador</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <div>
+                <h1 class="page-title">Relatórios</h1>
+                <p class="text-muted mb-0">Geração e exportação de relatórios gerenciais</p>
+            </div>
+            <div class="top-bar-actions">
+                <button class="btn btn-warning" onclick="scheduleReport()">
+                    <i class="fas fa-clock"></i> Agendar Relatório
+                </button>
+                <button class="btn btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Reports -->
+        <div class="panel mb-4">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Relatórios Rápidos</h2>
+                    <p class="panel-subtitle">Gere relatórios com um clique</p>
+                </div>
+            </div>
+            <div class="panel-body">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="quick-report-card" onclick="generateQuickReport('today')">
+                            <div class="report-icon">
+                                <i class="fas fa-calendar-day"></i>
+                            </div>
+                            <h5>Relatório do Dia</h5>
+                            <p class="text-muted mb-3">Atendimentos e receita de hoje</p>
+                            <button class="btn btn-sm btn-outline-warning">
+                                <i class="fas fa-download"></i> Gerar PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="quick-report-card" onclick="generateQuickReport('week')">
+                            <div class="report-icon">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <h5>Relatório Semanal</h5>
+                            <p class="text-muted mb-3">Resumo da última semana</p>
+                            <button class="btn btn-sm btn-outline-warning">
+                                <i class="fas fa-download"></i> Gerar PDF
+                            </button>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="quick-report-card" onclick="generateQuickReport('month')">
+                            <div class="report-icon">
+                                <i class="fas fa-calendar-alt"></i>
+                            </div>
+                            <h5>Relatório Mensal</h5>
+                            <p class="text-muted mb-3">Análise completa do mês</p>
+                            <button class="btn btn-sm btn-outline-warning">
+                                <i class="fas fa-download"></i> Gerar PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Report Categories -->
+        <div class="row mb-4">
+            <!-- Financial Reports -->
+            <div class="col-lg-6 mb-4">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">
+                                <i class="fas fa-dollar-sign text-warning"></i> Relatórios Financeiros
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="report-list">
+                            <div class="report-item" onclick="generateReport('financial-complete')">
+                                <div class="report-info">
+                                    <i class="fas fa-chart-line text-warning"></i>
+                                    <div>
+                                        <strong>Relatório Financeiro Completo</strong>
+                                        <small class="d-block text-muted">Receitas, despesas e lucro líquido</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-pdf"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item" onclick="generateReport('revenue-analysis')">
+                                <div class="report-info">
+                                    <i class="fas fa-coins text-warning"></i>
+                                    <div>
+                                        <strong>Análise de Receitas</strong>
+                                        <small class="d-block text-muted">Receita por serviço, categoria e período</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-excel"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item" onclick="generateReport('payment-methods')">
+                                <div class="report-info">
+                                    <i class="fas fa-credit-card text-warning"></i>
+                                    <div>
+                                        <strong>Formas de Pagamento</strong>
+                                        <small class="d-block text-muted">Distribuição dos pagamentos recebidos</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-pdf"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item" onclick="generateReport('cashflow')">
+                                <div class="report-info">
+                                    <i class="fas fa-exchange-alt text-warning"></i>
+                                    <div>
+                                        <strong>Fluxo de Caixa</strong>
+                                        <small class="d-block text-muted">Entradas e saídas detalhadas</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-excel"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Client Reports -->
+            <div class="col-lg-6 mb-4">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">
+                                <i class="fas fa-users text-warning"></i> Relatórios de Clientes
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="report-list">
+                            <div class="report-item" onclick="generateReport('client-base')">
+                                <div class="report-info">
+                                    <i class="fas fa-database text-warning"></i>
+                                    <div>
+                                        <strong>Base de Clientes</strong>
+                                        <small class="d-block text-muted">Lista completa com dados de contato</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-csv"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item" onclick="generateReport('top-clients')">
+                                <div class="report-info">
+                                    <i class="fas fa-star text-warning"></i>
+                                    <div>
+                                        <strong>Top Clientes</strong>
+                                        <small class="d-block text-muted">Clientes mais frequentes e rentáveis</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-pdf"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item" onclick="generateReport('inactive-clients')">
+                                <div class="report-info">
+                                    <i class="fas fa-user-slash text-warning"></i>
+                                    <div>
+                                        <strong>Clientes Inativos</strong>
+                                        <small class="d-block text-muted">Sem atendimento há mais de 60 dias</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-excel"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item" onclick="generateReport('birthdays')">
+                                <div class="report-info">
+                                    <i class="fas fa-birthday-cake text-warning"></i>
+                                    <div>
+                                        <strong>Aniversariantes do Mês</strong>
+                                        <small class="d-block text-muted">Para ações de marketing</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-pdf"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- More Report Categories -->
+        <div class="row mb-4">
+            <!-- Service Reports -->
+            <div class="col-lg-6 mb-4">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">
+                                <i class="fas fa-cut text-warning"></i> Relatórios de Serviços
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="report-list">
+                            <div class="report-item" onclick="generateReport('service-performance')">
+                                <div class="report-info">
+                                    <i class="fas fa-chart-bar text-warning"></i>
+                                    <div>
+                                        <strong>Performance de Serviços</strong>
+                                        <small class="d-block text-muted">Ranking de serviços mais vendidos</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-pdf"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item" onclick="generateReport('service-revenue')">
+                                <div class="report-info">
+                                    <i class="fas fa-money-bill-wave text-warning"></i>
+                                    <div>
+                                        <strong>Receita por Serviço</strong>
+                                        <small class="d-block text-muted">Análise de rentabilidade</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-excel"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item" onclick="generateReport('service-time')">
+                                <div class="report-info">
+                                    <i class="fas fa-clock text-warning"></i>
+                                    <div>
+                                        <strong>Tempo Médio de Atendimento</strong>
+                                        <small class="d-block text-muted">Eficiência por serviço</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-pdf"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Team Reports -->
+            <div class="col-lg-6 mb-4">
+                <div class="panel">
+                    <div class="panel-header">
+                        <div>
+                            <h2 class="panel-title">
+                                <i class="fas fa-user-tie text-warning"></i> Relatórios de Equipe
+                            </h2>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="report-list">
+                            <div class="report-item" onclick="generateReport('barber-performance')">
+                                <div class="report-info">
+                                    <i class="fas fa-trophy text-warning"></i>
+                                    <div>
+                                        <strong>Performance de Barbeiros</strong>
+                                        <small class="d-block text-muted">Atendimentos e avaliações</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-pdf"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item" onclick="generateReport('commissions')">
+                                <div class="report-info">
+                                    <i class="fas fa-percentage text-warning"></i>
+                                    <div>
+                                        <strong>Comissões</strong>
+                                        <small class="d-block text-muted">Cálculo de comissões por barbeiro</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-excel"></i>
+                                </button>
+                            </div>
+
+                            <div class="report-item" onclick="generateReport('schedule-occupancy')">
+                                <div class="report-info">
+                                    <i class="fas fa-calendar-check text-warning"></i>
+                                    <div>
+                                        <strong>Taxa de Ocupação</strong>
+                                        <small class="d-block text-muted">Aproveitamento da agenda</small>
+                                    </div>
+                                </div>
+                                <button class="btn btn-sm btn-outline-warning">
+                                    <i class="fas fa-file-pdf"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Custom Report Builder -->
+        <div class="panel">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">
+                        <i class="fas fa-sliders-h text-warning"></i> Relatório Personalizado
+                    </h2>
+                    <p class="panel-subtitle">Configure seu próprio relatório</p>
+                </div>
+            </div>
+            <div class="panel-body">
+                <form id="customReportForm">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Tipo de Relatório</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option>Financeiro</option>
+                                <option>Clientes</option>
+                                <option>Serviços</option>
+                                <option>Equipe</option>
+                                <option>Geral</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Formato</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option>PDF</option>
+                                <option>Excel (.xlsx)</option>
+                                <option>CSV</option>
+                                <option>JSON</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Data Inicial</label>
+                            <input type="date" class="form-control bg-dark text-white border-secondary">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Data Final</label>
+                            <input type="date" class="form-control bg-dark text-white border-secondary">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Agrupar Por</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option>Dia</option>
+                                <option>Semana</option>
+                                <option>Mês</option>
+                                <option>Ano</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Filtros Adicionais</label>
+                            <div class="row g-2">
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="includeCharts">
+                                        <label class="form-check-label text-white" for="includeCharts">
+                                            Incluir Gráficos
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="includeComparison">
+                                        <label class="form-check-label text-white" for="includeComparison">
+                                            Comparação com Período Anterior
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="includeDetails">
+                                        <label class="form-check-label text-white" for="includeDetails">
+                                            Detalhamento Completo
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-md-3">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="sendEmail">
+                                        <label class="form-check-label text-white" for="sendEmail">
+                                            Enviar por Email
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <button type="button" class="btn btn-warning btn-lg" onclick="generateCustomReport()">
+                                <i class="fas fa-magic"></i> Gerar Relatório Personalizado
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Recent Reports -->
+        <div class="panel mt-4">
+            <div class="panel-header">
+                <div>
+                    <h2 class="panel-title">Relatórios Gerados Recentemente</h2>
+                    <p class="panel-subtitle">Últimos 10 relatórios</p>
+                </div>
+            </div>
+            <div class="panel-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-custom mb-0">
+                        <thead>
+                            <tr>
+                                <th>Data/Hora</th>
+                                <th>Tipo</th>
+                                <th>Período</th>
+                                <th>Formato</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>08/12/2024 14:30</td>
+                                <td><i class="fas fa-dollar-sign text-warning me-2"></i>Financeiro Completo</td>
+                                <td>01/11/2024 - 30/11/2024</td>
+                                <td><span class="badge bg-danger">PDF</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info me-1" onclick="downloadReport(1)">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteReport(1)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>07/12/2024 09:15</td>
+                                <td><i class="fas fa-users text-warning me-2"></i>Top Clientes</td>
+                                <td>01/12/2024 - 07/12/2024</td>
+                                <td><span class="badge bg-success">Excel</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info me-1" onclick="downloadReport(2)">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteReport(2)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>05/12/2024 16:45</td>
+                                <td><i class="fas fa-cut text-warning me-2"></i>Performance de Serviços</td>
+                                <td>01/11/2024 - 30/11/2024</td>
+                                <td><span class="badge bg-danger">PDF</span></td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-info me-1" onclick="downloadReport(3)">
+                                        <i class="fas fa-download"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="deleteReport(3)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check Auth
+        if (!sessionStorage.getItem('barbershop_user') && !localStorage.getItem('barbershop_user')) {
+            window.location.href = 'login.html';
+        }
+
+        function generateQuickReport(type) {
+            const types = {
+                today: 'Relatório do Dia',
+                week: 'Relatório Semanal',
+                month: 'Relatório Mensal'
+            };
+            
+            alert(`Gerando ${types[type]}...\n\nFormato: PDF\nFuncionalidade será integrada com backend.`);
+        }
+
+        function generateReport(reportType) {
+            const reports = {
+                'financial-complete': 'Relatório Financeiro Completo',
+                'revenue-analysis': 'Análise de Receitas',
+                'payment-methods': 'Formas de Pagamento',
+                'cashflow': 'Fluxo de Caixa',
+                'client-base': 'Base de Clientes',
+                'top-clients': 'Top Clientes',
+                'inactive-clients': 'Clientes Inativos',
+                'birthdays': 'Aniversariantes do Mês',
+                'service-performance': 'Performance de Serviços',
+                'service-revenue': 'Receita por Serviço',
+                'service-time': 'Tempo Médio de Atendimento',
+                'barber-performance': 'Performance de Barbeiros',
+                'commissions': 'Comissões',
+                'schedule-occupancy': 'Taxa de Ocupação'
+            };
+
+            alert(`Gerando: ${reports[reportType]}\n\nO relatório será baixado em instantes...\n\nFuncionalidade será integrada com backend.`);
+        }
+
+        function generateCustomReport() {
+            alert('Gerando Relatório Personalizado...\n\nConfigurações:\n- Tipo\n- Formato\n- Período\n- Filtros\n\nFuncionalidade será integrada com backend.');
+        }
+
+        function scheduleReport() {
+            alert('Agendar Relatório Automático\n\nConfigure:\n- Frequência (diária, semanal, mensal)\n- Horário de envio\n- Destinatários de email\n\nFuncionalidade será integrada com backend.');
+        }
+
+        function downloadReport(id) {
+            alert(`Download do relatório #${id}\n\nFuncionalidade será integrada com backend.`);
+        }
+
+        function deleteReport(id) {
+            if (confirm('Deseja realmente excluir este relatório?')) {
+                alert(`Relatório #${id} excluído com sucesso!`);
+            }
+        }
+
+        function logout() {
+            if (confirm('Deseja realmente sair?')) {
+                sessionStorage.removeItem('barbershop_user');
+                localStorage.removeItem('barbershop_user');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+
+    <style>
+        .quick-report-card {
+            background: var(--black-lighter);
+            border: 1px solid var(--border-gray);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .quick-report-card:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .report-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin: 0 auto 20px;
+        }
+
+        .quick-report-card h5 {
+            color: white;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .report-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .report-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--black-lighter);
+            border: 1px solid var(--border-gray);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .report-item:hover {
+            border-color: var(--accent-gold);
+            background: var(--primary-black);
+        }
+
+        .report-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .report-info i {
+            font-size: 1.5rem;
+        }
+
+        .report-info strong {
+            color: white;
+            display: block;
+            margin-bottom: 3px;
+        }
+    </style>
+</body>
+</html>

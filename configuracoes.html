@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurações - Barbershop Premium</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard-style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-logo">BARBERSHOP</div>
+        <div class="sidebar-subtitle">Admin Panel</div>
+        <div class="sidebar-divider"></div>
+
+        <ul class="sidebar-menu">
+            <li><a href="dashboard.html"><i class="fas fa-chart-line"></i><span>Dashboard</span></a></li>
+            <li><a href="agendamentos.html"><i class="fas fa-calendar-alt"></i><span>Agendamentos</span></a></li>
+            <li><a href="clientes.html"><i class="fas fa-users"></i><span>Clientes</span></a></li>
+            <li><a href="servicos.html"><i class="fas fa-cut"></i><span>Serviços</span></a></li>
+            <li><a href="financeiro.html"><i class="fas fa-dollar-sign"></i><span>Financeiro</span></a></li>
+            <li><a href="relatorios.html"><i class="fas fa-file-alt"></i><span>Relatórios</span></a></li>
+        </ul>
+
+        <div class="sidebar-divider"></div>
+        <ul class="sidebar-menu">
+            <li><a href="configuracoes.html" class="active"><i class="fas fa-cog"></i><span>Configurações</span></a></li>
+        </ul>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">A</div>
+                <div class="user-details">
+                    <div class="user-name">Admin</div>
+                    <div class="user-role">Administrador</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="top-bar">
+            <div>
+                <h1 class="page-title">Configurações</h1>
+                <p class="text-muted mb-0">Personalize e configure o sistema</p>
+            </div>
+            <div class="top-bar-actions">
+                <button class="btn btn-warning" onclick="saveAllSettings()">
+                    <i class="fas fa-save"></i> Salvar Tudo
+                </button>
+                <button class="btn btn-logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Sair
+                </button>
+            </div>
+        </div>
+
+        <!-- Settings Navigation -->
+        <div class="panel mb-4">
+            <div class="panel-body p-0">
+                <div class="settings-nav">
+                    <button class="settings-nav-item active" onclick="showSettingsTab('general')">
+                        <i class="fas fa-cog"></i>
+                        <span>Geral</span>
+                    </button>
+                    <button class="settings-nav-item" onclick="showSettingsTab('business')">
+                        <i class="fas fa-store"></i>
+                        <span>Barbearia</span>
+                    </button>
+                    <button class="settings-nav-item" onclick="showSettingsTab('scheduling')">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Agendamento</span>
+                    </button>
+                    <button class="settings-nav-item" onclick="showSettingsTab('notifications')">
+                        <i class="fas fa-bell"></i>
+                        <span>Notificações</span>
+                    </button>
+                    <button class="settings-nav-item" onclick="showSettingsTab('users')">
+                        <i class="fas fa-users-cog"></i>
+                        <span>Usuários</span>
+                    </button>
+                    <button class="settings-nav-item" onclick="showSettingsTab('security')">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Segurança</span>
+                    </button>
+                    <button class="settings-nav-item" onclick="showSettingsTab('backup')">
+                        <i class="fas fa-database"></i>
+                        <span>Backup</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- General Settings -->
+        <div id="generalSettings" class="settings-section">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Configurações Gerais</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Idioma do Sistema</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option selected>Português (Brasil)</option>
+                                <option>English (US)</option>
+                                <option>Español</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Fuso Horário</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option selected>America/Sao_Paulo (GMT-3)</option>
+                                <option>America/New_York (GMT-5)</option>
+                                <option>Europe/London (GMT+0)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Formato de Data</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option selected>DD/MM/YYYY</option>
+                                <option>MM/DD/YYYY</option>
+                                <option>YYYY-MM-DD</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Moeda</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option selected>Real Brasileiro (R$)</option>
+                                <option>Dólar Americano ($)</option>
+                                <option>Euro (€)</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="darkMode" checked>
+                                <label class="form-check-label text-white" for="darkMode">
+                                    Modo Escuro (Tema Atual)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Settings -->
+        <div id="businessSettings" class="settings-section" style="display: none;">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Dados da Barbearia</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="row g-4">
+                        <div class="col-md-8">
+                            <label class="form-label">Nome da Barbearia</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" value="Barbershop Premium">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">CNPJ</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" placeholder="00.000.000/0000-00">
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Endereço Completo</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" placeholder="Rua, Número, Bairro, Cidade - UF">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Telefone Principal</label>
+                            <input type="tel" class="form-control bg-dark text-white border-secondary" placeholder="(11) 98765-4321">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email de Contato</label>
+                            <input type="email" class="form-control bg-dark text-white border-secondary" placeholder="contato@barbershop.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Instagram</label>
+                            <input type="text" class="form-control bg-dark text-white border-secondary" placeholder="@barbershoppremium">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Website</label>
+                            <input type="url" class="form-control bg-dark text-white border-secondary" placeholder="www.barbershop.com">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel mt-4">
+                <div class="panel-header">
+                    <h2 class="panel-title">Horário de Funcionamento</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="schedule-config">
+                        <div class="schedule-day">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="monday" checked>
+                                <label class="form-check-label text-white" for="monday">Segunda-feira</label>
+                            </div>
+                            <div class="schedule-time">
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="09:00">
+                                <span class="text-muted">até</span>
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="19:00">
+                            </div>
+                        </div>
+                        <div class="schedule-day">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="tuesday" checked>
+                                <label class="form-check-label text-white" for="tuesday">Terça-feira</label>
+                            </div>
+                            <div class="schedule-time">
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="09:00">
+                                <span class="text-muted">até</span>
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="19:00">
+                            </div>
+                        </div>
+                        <div class="schedule-day">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="wednesday" checked>
+                                <label class="form-check-label text-white" for="wednesday">Quarta-feira</label>
+                            </div>
+                            <div class="schedule-time">
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="09:00">
+                                <span class="text-muted">até</span>
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="19:00">
+                            </div>
+                        </div>
+                        <div class="schedule-day">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="thursday" checked>
+                                <label class="form-check-label text-white" for="thursday">Quinta-feira</label>
+                            </div>
+                            <div class="schedule-time">
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="09:00">
+                                <span class="text-muted">até</span>
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="19:00">
+                            </div>
+                        </div>
+                        <div class="schedule-day">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="friday" checked>
+                                <label class="form-check-label text-white" for="friday">Sexta-feira</label>
+                            </div>
+                            <div class="schedule-time">
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="09:00">
+                                <span class="text-muted">até</span>
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="20:00">
+                            </div>
+                        </div>
+                        <div class="schedule-day">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="saturday" checked>
+                                <label class="form-check-label text-white" for="saturday">Sábado</label>
+                            </div>
+                            <div class="schedule-time">
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="09:00">
+                                <span class="text-muted">até</span>
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="18:00">
+                            </div>
+                        </div>
+                        <div class="schedule-day">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="sunday">
+                                <label class="form-check-label text-white" for="sunday">Domingo</label>
+                            </div>
+                            <div class="schedule-time">
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="09:00" disabled>
+                                <span class="text-muted">até</span>
+                                <input type="time" class="form-control bg-dark text-white border-secondary" value="14:00" disabled>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Scheduling Settings -->
+        <div id="schedulingSettings" class="settings-section" style="display: none;">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Configurações de Agendamento</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Intervalo entre Agendamentos</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option>15 minutos</option>
+                                <option selected>30 minutos</option>
+                                <option>45 minutos</option>
+                                <option>60 minutos</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Tempo de Tolerância (Atraso)</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option>5 minutos</option>
+                                <option>10 minutos</option>
+                                <option selected>15 minutos</option>
+                                <option>20 minutos</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Antecedência Mínima para Agendamento</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option>30 minutos</option>
+                                <option selected>1 hora</option>
+                                <option>2 horas</option>
+                                <option>4 horas</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Antecedência Máxima para Agendamento</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option>7 dias</option>
+                                <option>15 dias</option>
+                                <option selected>30 dias</option>
+                                <option>60 dias</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="allowOnlineBooking" checked>
+                                <label class="form-check-label text-white" for="allowOnlineBooking">
+                                    Permitir Agendamento Online
+                                </label>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="requireConfirmation" checked>
+                                <label class="form-check-label text-white" for="requireConfirmation">
+                                    Requerer Confirmação de Agendamento
+                                </label>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="allowCancellation" checked>
+                                <label class="form-check-label text-white" for="allowCancellation">
+                                    Permitir Cancelamento pelo Cliente
+                                </label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="blockMultipleBookings">
+                                <label class="form-check-label text-white" for="blockMultipleBookings">
+                                    Bloquear Múltiplos Agendamentos do Mesmo Cliente
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notifications Settings -->
+        <div id="notificationsSettings" class="settings-section" style="display: none;">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Notificações por Email</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="notification-group">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="emailNewBooking" checked>
+                            <label class="form-check-label text-white" for="emailNewBooking">
+                                Novo Agendamento
+                            </label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="emailCancellation" checked>
+                            <label class="form-check-label text-white" for="emailCancellation">
+                                Cancelamento de Agendamento
+                            </label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="emailReminder" checked>
+                            <label class="form-check-label text-white" for="emailReminder">
+                                Lembrete 24h Antes do Agendamento
+                            </label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="emailDailyReport">
+                            <label class="form-check-label text-white" for="emailDailyReport">
+                                Relatório Diário
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel mt-4">
+                <div class="panel-header">
+                    <h2 class="panel-title">Notificações por SMS</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="notification-group">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="smsConfirmation" checked>
+                            <label class="form-check-label text-white" for="smsConfirmation">
+                                Confirmação de Agendamento
+                            </label>
+                        </div>
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="smsReminder" checked>
+                            <label class="form-check-label text-white" for="smsReminder">
+                                Lembrete 2h Antes
+                            </label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="smsBirthday">
+                            <label class="form-check-label text-white" for="smsBirthday">
+                                Aniversário do Cliente
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel mt-4">
+                <div class="panel-header">
+                    <h2 class="panel-title">Notificações Push</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="notification-group">
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="pushNewBooking" checked>
+                            <label class="form-check-label text-white" for="pushNewBooking">
+                                Novo Agendamento no Sistema
+                            </label>
+                        </div>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="pushNextClient" checked>
+                            <label class="form-check-label text-white" for="pushNextClient">
+                                Próximo Cliente da Fila
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Settings -->
+        <div id="usersSettings" class="settings-section" style="display: none;">
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Gerenciar Usuários</h2>
+                        <p class="panel-subtitle">Controle de acesso ao sistema</p>
+                    </div>
+                    <button class="btn btn-warning" onclick="newUser()">
+                        <i class="fas fa-user-plus"></i> Novo Usuário
+                    </button>
+                </div>
+                <div class="panel-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Nome</th>
+                                    <th>Email</th>
+                                    <th>Função</th>
+                                    <th>Status</th>
+                                    <th>Último Acesso</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong class="text-white">Admin</strong></td>
+                                    <td>admin@barbershop.com</td>
+                                    <td><span class="badge bg-danger">Administrador</span></td>
+                                    <td><span class="badge bg-success">Ativo</span></td>
+                                    <td>Agora</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-warning me-1">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong class="text-white">Roberto Santos</strong></td>
+                                    <td>roberto@barbershop.com</td>
+                                    <td><span class="badge bg-info">Barbeiro</span></td>
+                                    <td><span class="badge bg-success">Ativo</span></td>
+                                    <td>Há 2 horas</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-warning me-1">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong class="text-white">Recepção</strong></td>
+                                    <td>recepcao@barbershop.com</td>
+                                    <td><span class="badge bg-secondary">Recepcionista</span></td>
+                                    <td><span class="badge bg-success">Ativo</span></td>
+                                    <td>Há 30 min</td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-warning me-1">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel mt-4">
+                <div class="panel-header">
+                    <h2 class="panel-title">Permissões por Função</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="permission-card">
+                                <h5 class="text-warning mb-3">
+                                    <i class="fas fa-user-shield"></i> Administrador
+                                </h5>
+                                <small class="text-muted d-block mb-3">Acesso total ao sistema</small>
+                                <div class="permission-list">
+                                    <div><i class="fas fa-check text-success"></i> Dashboard</div>
+                                    <div><i class="fas fa-check text-success"></i> Agendamentos</div>
+                                    <div><i class="fas fa-check text-success"></i> Clientes</div>
+                                    <div><i class="fas fa-check text-success"></i> Serviços</div>
+                                    <div><i class="fas fa-check text-success"></i> Financeiro</div>
+                                    <div><i class="fas fa-check text-success"></i> Relatórios</div>
+                                    <div><i class="fas fa-check text-success"></i> Configurações</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="permission-card">
+                                <h5 class="text-info mb-3">
+                                    <i class="fas fa-cut"></i> Barbeiro
+                                </h5>
+                                <small class="text-muted d-block mb-3">Acesso operacional</small>
+                                <div class="permission-list">
+                                    <div><i class="fas fa-check text-success"></i> Agendamentos</div>
+                                    <div><i class="fas fa-check text-success"></i> Clientes</div>
+                                    <div><i class="fas fa-times text-danger"></i> Serviços</div>
+                                    <div><i class="fas fa-times text-danger"></i> Financeiro</div>
+                                    <div><i class="fas fa-times text-danger"></i> Relatórios</div>
+                                    <div><i class="fas fa-times text-danger"></i> Configurações</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="permission-card">
+                                <h5 class="text-secondary mb-3">
+                                    <i class="fas fa-user"></i> Recepcionista
+                                </h5>
+                                <small class="text-muted d-block mb-3">Acesso limitado</small>
+                                <div class="permission-list">
+                                    <div><i class="fas fa-check text-success"></i> Agendamentos</div>
+                                    <div><i class="fas fa-check text-success"></i> Clientes</div>
+                                    <div><i class="fas fa-times text-danger"></i> Serviços</div>
+                                    <div><i class="fas fa-times text-danger"></i> Financeiro</div>
+                                    <div><i class="fas fa-times text-danger"></i> Relatórios</div>
+                                    <div><i class="fas fa-times text-danger"></i> Configurações</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Settings -->
+        <div id="securitySettings" class="settings-section" style="display: none;">
+            <div class="panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">Segurança do Sistema</h2>
+                </div>
+                <div class="panel-body">
+                    <div class="row g-4">
+                        <div class="col-12">
+                            <h6 class="text-warning mb-3">Alterar Senha</h6>
+                            <div class="row g-3">
+                                <div class="col-md-4">
+                                    <label class="form-label">Senha Atual</label>
+                                    <input type="password" class="form-control bg-dark text-white border-secondary">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Nova Senha</label>
+                                    <input type="password" class="form-control bg-dark text-white border-secondary">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Confirmar Nova Senha</label>
+                                    <input type="password" class="form-control bg-dark text-white border-secondary">
+                                </div>
+                                <div class="col-12">
+                                    <button class="btn btn-warning">
+                                        <i class="fas fa-key"></i> Alterar Senha
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <hr class="border-secondary">
+                            <h6 class="text-warning mb-3">Opções de Segurança</h6>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="twoFactor">
+                                <label class="form-check-label text-white" for="twoFactor">
+                                    Autenticação de Dois Fatores (2FA)
+                                </label>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="sessionTimeout" checked>
+                                <label class="form-check-label text-white" for="sessionTimeout">
+                                    Expiração Automática de Sessão (30 minutos)
+                                </label>
+                            </div>
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="loginNotification" checked>
+                                <label class="form-check-label text-white" for="loginNotification">
+                                    Notificar Novos Logins
+                                </label>
+                            </div>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="activityLog" checked>
+                                <label class="form-check-label text-white" for="activityLog">
+                                    Registro de Atividades
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="col-12">
+                            <hr class="border-secondary">
+                            <h6 class="text-warning mb-3">Sessões Ativas</h6>
+                            <div class="table-responsive">
+                                <table class="table table-custom">
+                                    <thead>
+                                        <tr>
+                                            <th>Dispositivo</th>
+                                            <th>Localização</th>
+                                            <th>Data/Hora</th>
+                                            <th>Ação</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <i class="fas fa-desktop text-warning me-2"></i>
+                                                Windows 11 - Chrome
+                                            </td>
+                                            <td>São Paulo, BR</td>
+                                            <td>Agora</td>
+                                            <td>
+                                                <span class="badge bg-success">Atual</span>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Backup Settings -->
+        <div id="backupSettings" class="settings-section" style="display: none;">
+            <div class="panel">
+                <div class="panel-header">
+                    <div>
+                        <h2 class="panel-title">Backup e Restauração</h2>
+                        <p class="panel-subtitle">Proteja seus dados</p>
+                    </div>
+                    <button class="btn btn-warning" onclick="createBackup()">
+                        <i class="fas fa-download"></i> Criar Backup Agora
+                    </button>
+                </div>
+                <div class="panel-body">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Backup Automático</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option>Desativado</option>
+                                <option selected>Diário</option>
+                                <option>Semanal</option>
+                                <option>Mensal</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Horário do Backup</label>
+                            <input type="time" class="form-control bg-dark text-white border-secondary" value="02:00">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Retenção de Backups</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option>7 dias</option>
+                                <option>15 dias</option>
+                                <option selected>30 dias</option>
+                                <option>90 dias</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Local de Armazenamento</label>
+                            <select class="form-select bg-dark text-white border-secondary">
+                                <option selected>Servidor Local</option>
+                                <option>Google Drive</option>
+                                <option>Dropbox</option>
+                                <option>AWS S3</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel mt-4">
+                <div class="panel-header">
+                    <h2 class="panel-title">Backups Disponíveis</h2>
+                </div>
+                <div class="panel-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-custom mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Data/Hora</th>
+                                    <th>Tamanho</th>
+                                    <th>Tipo</th>
+                                    <th>Status</th>
+                                    <th>Ações</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>08/12/2024 02:00</td>
+                                    <td>45.2 MB</td>
+                                    <td><span class="badge bg-info">Automático</span></td>
+                                    <td><span class="badge bg-success">Completo</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-info me-1" onclick="downloadBackup(1)">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning me-1" onclick="restoreBackup(1)">
+                                            <i class="fas fa-undo"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteBackup(1)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>07/12/2024 02:00</td>
+                                    <td>44.8 MB</td>
+                                    <td><span class="badge bg-info">Automático</span></td>
+                                    <td><span class="badge bg-success">Completo</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-info me-1" onclick="downloadBackup(2)">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning me-1" onclick="restoreBackup(2)">
+                                            <i class="fas fa-undo"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteBackup(2)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>05/12/2024 16:30</td>
+                                    <td>43.5 MB</td>
+                                    <td><span class="badge bg-warning text-dark">Manual</span></td>
+                                    <td><span class="badge bg-success">Completo</span></td>
+                                    <td>
+                                        <button class="btn btn-sm btn-outline-info me-1" onclick="downloadBackup(3)">
+                                            <i class="fas fa-download"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-warning me-1" onclick="restoreBackup(3)">
+                                            <i class="fas fa-undo"></i>
+                                        </button>
+                                        <button class="btn btn-sm btn-outline-danger" onclick="deleteBackup(3)">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Check Auth
+        if (!sessionStorage.getItem('barbershop_user') && !localStorage.getItem('barbershop_user')) {
+            window.location.href = 'login.html';
+        }
+
+        // Show Settings Tab
+        function showSettingsTab(tab) {
+            // Hide all sections
+            document.querySelectorAll('.settings-section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Remove active class from all buttons
+            document.querySelectorAll('.settings-nav-item').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Show selected section
+            const sectionMap = {
+                general: 'generalSettings',
+                business: 'businessSettings',
+                scheduling: 'schedulingSettings',
+                notifications: 'notificationsSettings',
+                users: 'usersSettings',
+                security: 'securitySettings',
+                backup: 'backupSettings'
+            };
+
+            document.getElementById(sectionMap[tab]).style.display = 'block';
+            event.target.closest('.settings-nav-item').classList.add('active');
+        }
+
+        function saveAllSettings() {
+            alert('Todas as configurações foram salvas com sucesso!\n\nFuncionalidade será integrada com backend.');
+        }
+
+        function newUser() {
+            alert('Cadastrar Novo Usuário\n\nFuncionalidade será integrada com backend.');
+        }
+
+        function createBackup() {
+            if (confirm('Criar backup completo do sistema?\n\nIsso pode levar alguns minutos.')) {
+                alert('Backup iniciado!\n\nVocê será notificado quando concluir.');
+            }
+        }
+
+        function downloadBackup(id) {
+            alert(`Download do backup #${id}\n\nFuncionalidade será integrada com backend.`);
+        }
+
+        function restoreBackup(id) {
+            if (confirm('ATENÇÃO!\n\nRestaurar este backup substituirá TODOS os dados atuais.\n\nDeseja continuar?')) {
+                alert('Restauração iniciada...\n\nO sistema será reiniciado após a conclusão.');
+            }
+        }
+
+        function deleteBackup(id) {
+            if (confirm('Deseja realmente excluir este backup?')) {
+                alert(`Backup #${id} excluído com sucesso!`);
+            }
+        }
+
+        function logout() {
+            if (confirm('Deseja realmente sair?')) {
+                sessionStorage.removeItem('barbershop_user');
+                localStorage.removeItem('barbershop_user');
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Enable/disable time inputs based on checkbox
+        document.querySelectorAll('.schedule-day input[type="checkbox"]').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                const timeInputs = this.closest('.schedule-day').querySelectorAll('input[type="time"]');
+                timeInputs.forEach(input => {
+                    input.disabled = !this.checked;
+                });
+            });
+        });
+    </script>
+
+    <style>
+        .settings-nav {
+            display: flex;
+            overflow-x: auto;
+            border-bottom: 1px solid var(--border-gray);
+        }
+
+        .settings-nav-item {
+            flex: 1;
+            min-width: 150px;
+            padding: 20px 15px;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid transparent;
+            color: var(--text-gray);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .settings-nav-item:hover {
+            background: var(--black-lighter);
+            color: white;
+        }
+
+        .settings-nav-item.active {
+            color: var(--accent-gold);
+            border-bottom-color: var(--accent-gold);
+            background: var(--black-lighter);
+        }
+
+        .settings-nav-item i {
+            font-size: 1.5rem;
+        }
+
+        .schedule-config {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .schedule-day {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: var(--black-lighter);
+            border: 1px solid var(--border-gray);
+        }
+
+        .schedule-time {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .schedule-time input {
+            width: 120px;
+        }
+
+        .notification-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .permission-card {
+            background: var(--black-lighter);
+            border: 1px solid var(--border-gray);
+            padding: 20px;
+            height: 100%;
+        }
+
+        .permission-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .permission-list div {
+            color: var(--text-gray);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .settings-nav {
+                flex-wrap: wrap;
+            }
+
+            .settings-nav-item {
+                min-width: 120px;
+                font-size: 0.85rem;
+            }
+
+            .schedule-day {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</body>
+</html>
